@@ -1,34 +1,22 @@
 # Hermes Skills Repo
 
-Satu repo berisi semua skill Hermes yang aktif, plus file gabungan dan index.
+Satu repo berisi **semua skill yang ada di perangkat**, plus file gabungan, index, dan stack REA/BugTraceAI.
 
 ## Struktur
 
-- `skills/` — 17 folder skill asli, masing-masing punya `SKILL.md`, `references/`, `scripts/`, `templates/`, dll.
-- `combined-all-skills.md` — semua `SKILL.md` digabung jadi satu file.
-- `skills-index.md` — index: skill, path asli, kategori, tag, deskripsi, versi.
-- `skills-bundle.zip` — versi zip dari combined + index + README.
+- `skills-all/` — **61 folder skill** dari `~/.hermes/skills`, lengkap dengan `SKILL.md`, `references/`, `scripts/`, `templates/`.
+- `skills/` — 17 skill kurasi awal (dipertahankan supaya tidak menghapus struktur lama).
+- `combined-all-skills.md` — **61 `SKILL.md`** digabung jadi satu file.
+- `skills-index.md` — index **61 skill**: path asli, kategori, tag, deskripsi, versi.
+- `skills-bundle.zip` — zip dari combined + index + README.
 - `rea-stack/` — gabungan REA, BugTraceAI, MCP server, engine notes, Ubuntu, dan metode.
 
-## Daftar skill
+## Cakupan
 
-1. ai-video-ad-contests
-2. bounty-readonly-evidence
-3. bounty-scope-research
-4. evm-wallet-operations
-5. makefun-bounty-loop
-6. makefun-source-bundle
-7. reverse-engineer-anything
-8. transaction-bots
-9. xe-agentic-three-layers
-10. airdrop-agent
-11. agent-cli-orchestration
-12. bugtraceai-termux-setup
-13. rea-analysis-optimization
-14. rea-changelog-update
-15. rea-ci-tests-audit
-16. rea-tool-design
-17. bounty-executive-protocol
+- Total `SKILL.md` di perangkat: **61**
+- Total `SKILL.md` di `skills-all/`: **61**
+- Tidak ada skill yang terlewat dari `~/.hermes/skills`.
+- Folder `.locks` tidak disalin karena bukan skill.
 
 ## Path repo lokal
 
@@ -37,5 +25,7 @@ Satu repo berisi semua skill Hermes yang aktif, plus file gabungan dan index.
 ## Catatan
 
 - File asli di `~/.hermes/skills/` tidak diubah.
-- Folder `skills/` ini adalah salinan, bukan symlink.
-- Untuk push ke GitHub: tambahkan remote, lalu `git push -u origin main`.
+- `skills/` dan `skills-all/` adalah salinan, bukan symlink.
+- BugTraceAI source/venv masih **BLOCKED**; lihat `rea-stack/bugtraceai/README.md`.
+- Rootfs Ubuntu tidak disalin ke repo; lihat `rea-stack/ubuntu/README.md`.
+- Untuk push ke GitHub: `git push -u origin main`.

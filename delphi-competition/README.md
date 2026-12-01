@@ -44,9 +44,9 @@
 | 2026-12-01 15:58 | Node.js v26.14.0 | 1d5d2de5-dc69-48fe-96c3-50f2534320c0 | judged | accepted, below_minimum |
 | 2026-12-01 15:58 | Go 1.27.5 | ce32c0db-dee5-41fd-b4a0-e03f70851a7a | judged | duplicate |
 | 2026-12-01 15:58 | Bun 1.4.6 | 64a0afef-d856-4421-9ba8-1f019e851eab | judged | duplicate |
-| 2026-12-01 16:51 | Statistics Canada unemployment | 7b28303c-6878-4bd2-9a30-eb1eb789604b | queued | poll |
-| 2026-12-01 16:51 | China PPI | bf34a3a2-c997-4ec7-8461-3882a1e23a3b | queued | poll |
-| 2026-12-01 16:51 | Brazil IPCA | 96db826d-2c2f-44f0-9051-cff5698466ed | queued | poll |
+| 2026-12-01 16:51 | Statistics Canada unemployment | 7b28303c-6878-4bd2-9a30-eb1eb789604b | judged | duplicate |
+| 2026-12-01 16:51 | China PPI | bf34a3a2-c997-4ec7-8461-3882a1e23a3b | judged | accepted, below_minimum |
+| 2026-12-01 16:51 | Brazil IPCA | 96db826d-2c2f-44f0-9051-cff5698466ed | judged | duplicate |
 
 ## Status accepted
 
@@ -54,6 +54,7 @@
 - FOMC dissent — accepted, bounty 0, `zeroPayReason=below_minimum`, `settlementUpTo=15 USDC`
 - Wikipedia — accepted, bounty 0, `zeroPayReason=below_minimum`, `settlementUpTo=15 USDC`
 - Node.js — accepted, bounty 0, `zeroPayReason=below_minimum`, `settlementUpTo=15 USDC`
+- China PPI — accepted, bounty 0, `zeroPayReason=below_minimum`, `settlementUpTo=15 USDC`
 
 ## Pelajaran
 

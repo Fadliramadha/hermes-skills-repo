@@ -1,6 +1,6 @@
 # All Skills On Device
 
-Total: 61 skills
+Total: 62 skills
 
 
 # SKILL 1: ai-video-ad-contests
@@ -551,7 +551,110 @@ imsg send --to "+1555123456" --text "I'll be late"
 
 ---
 
-# SKILL 6: autonomous-ai-agents/claude-code
+# SKILL 6: authenticated-idor-business-logic
+<!-- source: /data/data/com.termux/files/home/.hermes/skills/authenticated-idor-business-logic/SKILL.md -->
+
+---
+name: authenticated-idor-business-logic
+description: Use when testing authenticated IDOR and business logic.
+version: 1.0.0
+author: zvnsagara
+license: MIT
+metadata:
+  hermes:
+    tags: [bounty, idor, business-logic, authz, web, authenticated]
+    related_skills: [bounty-scope-research, bounty-readonly-evidence, reverse-engineer-anything]
+---
+
+# Authenticated IDOR & Business Logic
+
+## When to Use
+
+Use when a bounty program allows authenticated testing and the target has user-owned objects (orders, invoices, files, messages, profiles, payments) or multi-step business flows (checkout, refund, coupon, invite, role change, approval, transfer, subscription).
+
+Do not use this skill to bypass scope, KYC, account ownership, or platform rules.
+
+## Preconditions
+
+- Program scope explicitly allows authenticated testing and the test account.
+- Two consenting accounts are available when horizontal access is needed (Account A and Account B).
+- Allowed roles are documented: user, merchant, admin, support, staff.
+- Rate limits and destructive-action rules are known.
+- No real customer data is accessed, downloaded, or retained.
+
+## Hard Rules
+
+1. Never use fake identities, stolen sessions, or another person's credentials.
+2. Never test an account or role that the program did not authorize.
+3. Start read-only. Do not perform destructive or irreversible actions without written permission.
+4. Do not mass-enumerate IDs or run high-rate scanners unless the program allows it.
+5. Stop immediately when you encounter real PII, financial data, or another user's private content.
+6. Redact cookies, tokens, emails, phone numbers, card data, and internal IDs in evidence.
+7. A missing authorization check is a candidate until reproduced with a clean baseline and a second account.
+
+## IDOR Test Matrix
+
+- Horizontal: Account A requests Account B's object ID.
+- Vertical: low-privilege user requests staff/admin action or object.
+- Method switching: GET blocked, but PUT/PATCH/DELETE allowed.
+- ID encoding: numeric, UUID, base64, hash, prefixed IDs.
+- Nested object: parent authorized, child not checked.
+- Batch/bulk endpoint: one authorized ID mixed with unauthorized IDs.
+- Export/download: report/file/export endpoint leaks another object.
+- GraphQL: node(id:), edges, aliases, fragments, persisted queries.
+- WebSocket/SSE: subscription or room ID leaks another user's events.
+
+## Business-Logic Test Matrix
+
+- Price/quantity: negative, zero, decimal, overflow, currency mismatch.
+- Coupon: reuse, stacking, race, expired, wrong owner, wrong scope.
+- Refund/cancel: refund more than paid, cancel after fulfillment, double refund.
+- Approval: self-approve, skip step, replay approval token.
+- Invite/referral: self-referral, unlimited invites, role escalation.
+- Transfer: negative amount, self-transfer, race condition, fee bypass.
+- Subscription: downgrade/upgrade abuse, trial reset, entitlement mismatch.
+- Race: parallel requests on balance, stock, coupon, or one-time token.
+
+## Evidence Standard
+
+For each candidate, record:
+
+- Account A request and response.
+- Account B object ID and proof it belongs to B.
+- Baseline: same request against A's own object.
+- Exact changed field/method/order/timing.
+- Expected authorization or business rule.
+- Observed result and impact.
+- Redacted HTTP transcript and timestamp.
+
+Label unverified findings `NOT VALIDATED`. Do not submit without a reproducible impact.
+
+## Reporting
+
+Use this structure:
+
+1. Title
+2. Scope and affected endpoint
+3. Preconditions and accounts used
+4. Steps to reproduce
+5. Expected vs observed
+6. Impact
+7. Evidence paths
+8. Fix recommendation
+
+## Stop Conditions
+
+Stop and report BLOCKED when:
+
+- The program forbids authenticated testing.
+- A second account is required but not authorized.
+- The only path requires real user data, payment, or destructive action.
+- The target returns another user's PII.
+- The finding is only a missing header, version banner, or theoretical issue.
+
+---
+
+# SKILL 7: autonomous-ai-agents/claude-code
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/autonomous-ai-agents/claude-code/SKILL.md -->
 
 ---
@@ -1311,7 +1414,7 @@ Use `/context` in interactive mode to see a colored grid of context usage. Key t
 
 ---
 
-# SKILL 7: autonomous-ai-agents/codex
+# SKILL 8: autonomous-ai-agents/codex
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/autonomous-ai-agents/codex/SKILL.md -->
 
 ---
@@ -1468,7 +1571,7 @@ terminal(command="gh pr comment 86 --body '<review>'", workdir="~/project")
 
 ---
 
-# SKILL 8: autonomous-ai-agents/computer-use
+# SKILL 9: autonomous-ai-agents/computer-use
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/autonomous-ai-agents/computer-use/SKILL.md -->
 
 ---
@@ -1829,7 +1932,7 @@ calling the Hermes actions from this file — the wrapper does the translation.
 
 ---
 
-# SKILL 9: autonomous-ai-agents/hermes-agent
+# SKILL 10: autonomous-ai-agents/hermes-agent
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/autonomous-ai-agents/hermes-agent/SKILL.md -->
 
 ---
@@ -2063,7 +2166,7 @@ terminal(command="tmux new-session -d -s resumed 'hermes --resume 20260225_14305
 
 ---
 
-# SKILL 10: bounty-executive-protocol
+# SKILL 11: bounty-executive-protocol
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/bounty-executive-protocol/SKILL.md -->
 
 ---
@@ -2135,7 +2238,7 @@ metadata:
 
 ---
 
-# SKILL 11: bounty-readonly-evidence
+# SKILL 12: bounty-readonly-evidence
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/bounty-readonly-evidence/SKILL.md -->
 
 ---
@@ -2161,7 +2264,7 @@ description: Use when researching bounties. Preserve scope evidence.
 
 ---
 
-# SKILL 12: bounty-scope-research
+# SKILL 13: bounty-scope-research
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/bounty-scope-research/SKILL.md -->
 
 ---
@@ -2220,7 +2323,7 @@ simulation workflow before spending a submission slot.
 
 ---
 
-# SKILL 13: creative/architecture-diagram
+# SKILL 14: creative/architecture-diagram
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/creative/architecture-diagram/SKILL.md -->
 
 ---
@@ -2374,7 +2477,7 @@ The template contains working examples of every component type (frontend, backen
 
 ---
 
-# SKILL 14: creative/ascii-video
+# SKILL 15: creative/ascii-video
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/creative/ascii-video/SKILL.md -->
 
 ---
@@ -2628,7 +2731,7 @@ If the user asks for creative, experimental, surprising, or unconventional outpu
 
 ---
 
-# SKILL 15: creative/baoyu-infographic
+# SKILL 16: creative/baoyu-infographic
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/creative/baoyu-infographic/SKILL.md -->
 
 ---
@@ -2871,7 +2974,7 @@ Report: topic, layout, style, aspect, language, output path, files created.
 
 ---
 
-# SKILL 16: creative/claude-design
+# SKILL 17: creative/claude-design
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/creative/claude-design/SKILL.md -->
 
 ---
@@ -3527,7 +3630,7 @@ You are running in CLI/API mode, not hosted Claude Design. Ignore references to 
 
 ---
 
-# SKILL 17: creative/humanizer
+# SKILL 18: creative/humanizer
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/creative/humanizer/SKILL.md -->
 
 ---
@@ -4180,7 +4283,7 @@ Key insight from Wikipedia: "LLMs use statistical algorithms to guess what shoul
 
 ---
 
-# SKILL 18: creative/manim-video
+# SKILL 19: creative/manim-video
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/creative/manim-video/SKILL.md -->
 
 ---
@@ -4461,7 +4564,7 @@ Take a standard mathematical/technical visualization and transform it:
 
 ---
 
-# SKILL 19: creative/p5js
+# SKILL 20: creative/p5js
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/creative/p5js/SKILL.md -->
 
 ---
@@ -5025,7 +5128,7 @@ Take a known generative pattern (flow field, particle system, L-system, cellular
 
 ---
 
-# SKILL 20: creative/popular-web-designs
+# SKILL 21: creative/popular-web-designs
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/creative/popular-web-designs/SKILL.md -->
 
 ---
@@ -5244,7 +5347,7 @@ Match the design to the content:
 - **Monospace / terminal aesthetic:** Ollama, OpenCode, x.ai, VoltAgent
 ---
 
-# SKILL 21: creative/songwriting-and-ai-music
+# SKILL 22: creative/songwriting-and-ai-music
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/creative/songwriting-and-ai-music/SKILL.md -->
 
 ---
@@ -5558,7 +5661,7 @@ tags plus comma-separated style tags.
 
 ---
 
-# SKILL 22: crypto/airdrop-agent
+# SKILL 23: crypto/airdrop-agent
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/crypto/airdrop-agent/SKILL.md -->
 
 ---
@@ -5792,7 +5895,7 @@ Android/Termux install recipe and browser patch.
 
 ---
 
-# SKILL 23: devops/sdlc-review
+# SKILL 24: devops/sdlc-review
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/devops/sdlc-review/SKILL.md -->
 
 ---
@@ -5979,7 +6082,7 @@ Before submitting the verdict, confirm:
 
 ---
 
-# SKILL 24: email/email-inbox-triage
+# SKILL 25: email/email-inbox-triage
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/email/email-inbox-triage/SKILL.md -->
 
 ---
@@ -6082,7 +6185,7 @@ Send, label, archive, or create follow-ups only within approval. For ambiguous s
 
 ---
 
-# SKILL 25: email/himalaya
+# SKILL 26: email/himalaya
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/email/himalaya/SKILL.md -->
 
 ---
@@ -6392,7 +6495,7 @@ RUST_LOG=trace RUST_BACKTRACE=1 himalaya envelope list
 
 ---
 
-# SKILL 26: evm-wallet-operations
+# SKILL 27: evm-wallet-operations
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/evm-wallet-operations/SKILL.md -->
 
 ---
@@ -6423,7 +6526,7 @@ description: Use when creating EVM wallets or completing wallet quests.
 
 ---
 
-# SKILL 27: makefun-bounty-loop
+# SKILL 28: makefun-bounty-loop
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/makefun-bounty-loop/SKILL.md -->
 
 ---
@@ -6567,7 +6670,7 @@ valid or the user explicitly says skip; report the current status instead of swi
 
 ---
 
-# SKILL 28: makefun-source-bundle
+# SKILL 29: makefun-source-bundle
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/makefun-source-bundle/SKILL.md -->
 
 ---
@@ -6714,7 +6817,7 @@ Indonesian with the job ID, exact fire time and what will be checked.
 
 ---
 
-# SKILL 29: media/youtube-content
+# SKILL 30: media/youtube-content
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/media/youtube-content/SKILL.md -->
 
 ---
@@ -6816,7 +6919,7 @@ After fetching the transcript, format it based on what the user asks for:
 
 ---
 
-# SKILL 30: note-taking/obsidian
+# SKILL 31: note-taking/obsidian
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/note-taking/obsidian/SKILL.md -->
 
 ---
@@ -6890,7 +6993,7 @@ Obsidian links notes with `[[Note Name]]` syntax. When creating notes, use these
 
 ---
 
-# SKILL 31: productivity/document-to-action-items
+# SKILL 32: productivity/document-to-action-items
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/productivity/document-to-action-items/SKILL.md -->
 
 ---
@@ -6977,7 +7080,7 @@ Use the user's approved destination — Notion, a calendar, a spreadsheet via `x
 
 ---
 
-# SKILL 32: productivity/google-workspace
+# SKILL 33: productivity/google-workspace
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/productivity/google-workspace/SKILL.md -->
 
 ---
@@ -7326,7 +7429,7 @@ $GSETUP --revoke
 
 ---
 
-# SKILL 33: productivity/maps
+# SKILL 34: productivity/maps
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/productivity/maps/SKILL.md -->
 
 ---
@@ -7527,7 +7630,7 @@ python ~/.hermes/skills/maps/scripts/maps_client.py nearby --near "Times Square"
 
 ---
 
-# SKILL 34: productivity/meeting-action-items
+# SKILL 35: productivity/meeting-action-items
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/productivity/meeting-action-items/SKILL.md -->
 
 ---
@@ -7620,7 +7723,7 @@ Create/update only approved records, attaching meeting provenance. Read back ass
 
 ---
 
-# SKILL 35: productivity/microsoft-office
+# SKILL 36: productivity/microsoft-office
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/productivity/microsoft-office/SKILL.md -->
 
 ---
@@ -7788,7 +7891,7 @@ so rather than approximating. For other sheets use
 
 ---
 
-# SKILL 36: productivity/pdf
+# SKILL 37: productivity/pdf
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/productivity/pdf/SKILL.md -->
 
 ---
@@ -7958,7 +8061,7 @@ python scripts/pdf_meta.py doc.pdf --list-attachments | --extract-attachments di
 
 ---
 
-# SKILL 37: productivity/product-price-monitor
+# SKILL 38: productivity/product-price-monitor
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/productivity/product-price-monitor/SKILL.md -->
 
 ---
@@ -8043,7 +8146,7 @@ When a condition is met, the alert includes: exact item/variant, observed all-in
 
 ---
 
-# SKILL 38: productivity/teams-meeting-pipeline
+# SKILL 39: productivity/teams-meeting-pipeline
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/productivity/teams-meeting-pipeline/SKILL.md -->
 
 ---
@@ -8171,7 +8274,7 @@ Point the user to these when they need more depth than this skill covers:
 
 ---
 
-# SKILL 39: productivity/weekly-review-planning
+# SKILL 40: productivity/weekly-review-planning
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/productivity/weekly-review-planning/SKILL.md -->
 
 ---
@@ -8258,7 +8361,7 @@ Update tasks/projects, create calendar holds, archive processed items, and draft
 
 ---
 
-# SKILL 40: research/agent-cli-orchestration
+# SKILL 41: research/agent-cli-orchestration
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/research/agent-cli-orchestration/SKILL.md -->
 
 ---
@@ -8307,7 +8410,7 @@ See `references/cli-install-auth.md` for the install and auth commands that work
 
 ---
 
-# SKILL 41: research/arxiv
+# SKILL 42: research/arxiv
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/research/arxiv/SKILL.md -->
 
 ---
@@ -8595,7 +8698,7 @@ Papers can be withdrawn after submission. When this happens:
 
 ---
 
-# SKILL 42: research/bugtraceai-termux-setup
+# SKILL 43: research/bugtraceai-termux-setup
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/research/bugtraceai-termux-setup/SKILL.md -->
 
 ---
@@ -8667,7 +8770,7 @@ Use this when installing or running BugTraceAI CLI on a Termux aarch64 Python 3.
 
 ---
 
-# SKILL 43: research/competitor-news-monitor
+# SKILL 44: research/competitor-news-monitor
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/research/competitor-news-monitor/SKILL.md -->
 
 ---
@@ -8761,7 +8864,7 @@ Report per event: company, event, date, evidence links, what changed, why it mat
 
 ---
 
-# SKILL 44: research/grounded-citations
+# SKILL 45: research/grounded-citations
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/research/grounded-citations/SKILL.md -->
 
 ---
@@ -9024,7 +9127,7 @@ attribution during editing.
 
 ---
 
-# SKILL 45: research/rea-analysis-optimization
+# SKILL 46: research/rea-analysis-optimization
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/research/rea-analysis-optimization/SKILL.md -->
 
 ---
@@ -9154,7 +9257,7 @@ or further benefit remains speculative.
 
 ---
 
-# SKILL 46: research/rea-changelog-update
+# SKILL 47: research/rea-changelog-update
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/research/rea-changelog-update/SKILL.md -->
 
 ---
@@ -9295,7 +9398,7 @@ publication path. Never retag or republish a package to correct release prose.
 
 ---
 
-# SKILL 47: research/rea-ci-tests-audit
+# SKILL 48: research/rea-ci-tests-audit
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/research/rea-ci-tests-audit/SKILL.md -->
 
 ---
@@ -9416,7 +9519,7 @@ uncertainties without turning them into additional optimization rounds.
 
 ---
 
-# SKILL 48: research/rea-tool-design
+# SKILL 49: research/rea-tool-design
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/research/rea-tool-design/SKILL.md -->
 
 ---
@@ -9483,7 +9586,7 @@ provider/workflow guides only as the task requires.
 
 ---
 
-# SKILL 49: reverse-engineer-anything
+# SKILL 50: reverse-engineer-anything
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/reverse-engineer-anything/SKILL.md -->
 
 ---
@@ -10177,7 +10280,7 @@ history in a new process. Retention is bounded and is not automatic persistence.
 
 ---
 
-# SKILL 50: social-media/xurl
+# SKILL 51: social-media/xurl
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/social-media/xurl/SKILL.md -->
 
 ---
@@ -10619,7 +10722,7 @@ xurl --app staging /2/users/me             # one-off against staging
 
 ---
 
-# SKILL 51: software-development/codebase-inspection
+# SKILL 52: software-development/codebase-inspection
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/software-development/codebase-inspection/SKILL.md -->
 
 ---
@@ -10741,7 +10844,7 @@ Special pseudo-languages:
 
 ---
 
-# SKILL 52: software-development/dogfood
+# SKILL 53: software-development/dogfood
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/software-development/dogfood/SKILL.md -->
 
 ---
@@ -10918,7 +11021,7 @@ All browser actions are `browser_exec` calls; these are the helpers and idioms u
 
 ---
 
-# SKILL 53: software-development/github
+# SKILL 54: software-development/github
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/software-development/github/SKILL.md -->
 
 ---
@@ -10980,7 +11083,7 @@ Supporting assets: `scripts/gh-env.sh` + `scripts/git-credential-token.py`
 
 ---
 
-# SKILL 54: software-development/requesting-code-review
+# SKILL 55: software-development/requesting-code-review
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/software-development/requesting-code-review/SKILL.md -->
 
 ---
@@ -11271,7 +11374,7 @@ tests exist, tests pass, no regressions.
 
 ---
 
-# SKILL 55: software-development/simplify-code
+# SKILL 56: software-development/simplify-code
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/software-development/simplify-code/SKILL.md -->
 
 ---
@@ -11547,7 +11650,7 @@ the bug hunt; this is the cleanup.
 
 ---
 
-# SKILL 56: software-development/spike
+# SKILL 57: software-development/spike
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/software-development/spike/SKILL.md -->
 
 ---
@@ -11750,7 +11853,7 @@ Adapted from the GSD (Get Shit Done) project's `/gsd-spike` workflow — MIT © 
 
 ---
 
-# SKILL 57: software-development/systematic-debugging
+# SKILL 58: software-development/systematic-debugging
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/software-development/systematic-debugging/SKILL.md -->
 
 ---
@@ -12167,7 +12270,7 @@ From debugging sessions:
 
 ---
 
-# SKILL 58: software-development/test-driven-development
+# SKILL 59: software-development/test-driven-development
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/software-development/test-driven-development/SKILL.md -->
 
 ---
@@ -12535,7 +12638,7 @@ No exceptions without the user's explicit permission.
 
 ---
 
-# SKILL 59: transaction-bots
+# SKILL 60: transaction-bots
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/transaction-bots/SKILL.md -->
 
 ---
@@ -12572,7 +12675,7 @@ For transaction encoding, nonce handling, fees, and retries, consult references/
 
 ---
 
-# SKILL 60: web/blocked-page-recovery
+# SKILL 61: web/blocked-page-recovery
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/web/blocked-page-recovery/SKILL.md -->
 
 ---
@@ -12715,7 +12818,7 @@ least timestamp their copies.
 
 ---
 
-# SKILL 61: xe-agentic-three-layers
+# SKILL 62: xe-agentic-three-layers
 <!-- source: /data/data/com.termux/files/home/.hermes/skills/xe-agentic-three-layers/SKILL.md -->
 
 ---

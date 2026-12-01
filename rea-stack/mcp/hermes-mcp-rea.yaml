@@ -1,0 +1,12 @@
+# Sanitized Hermes MCP config for REA
+# Adjust paths if your $HOME differs.
+mcp_servers:
+  rea:
+    command: /data/data/com.termux/files/usr/bin/node
+    args:
+      - /data/data/com.termux/files/home/.local/share/rea/node_modules/.bin/rea
+      - mcp
+    enabled: true
+    env:
+      GHIDRA_INSTALL_DIR: /data/data/com.termux/files/home/ghidra_12.2_PUBLIC
+      JAVA_HOME: /data/data/com.termux/files/usr/lib/jvm/java-25-openjdk

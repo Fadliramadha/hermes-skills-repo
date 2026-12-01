@@ -1,0 +1,2 @@
+#!/bin/sh
+exec node "$HOME/.local/share/rea/node_modules/.bin/rea" "$@"

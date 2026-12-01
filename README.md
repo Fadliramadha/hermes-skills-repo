@@ -8,6 +8,7 @@ Satu repo berisi semua skill Hermes yang aktif, plus file gabungan dan index.
 - `combined-all-skills.md` — semua `SKILL.md` digabung jadi satu file.
 - `skills-index.md` — index: skill, path asli, kategori, tag, deskripsi, versi.
 - `skills-bundle.zip` — versi zip dari combined + index + README.
+- `rea-stack/` — gabungan REA, BugTraceAI, MCP server, engine notes, Ubuntu, dan metode.
 
 ## Daftar skill
 

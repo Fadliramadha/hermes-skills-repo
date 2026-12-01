@@ -1,0 +1,8 @@
+#!/data/data/com.termux/files/usr/bin/bash
+cd "$HOME/.hermes/cache/scratch/bugtraceai/BugTraceAI-CLI" || exit 1
+export LOCAL_API_KEY=ollama
+export PLAYWRIGHT_NODEJS_PATH="$(command -v node)"
+export PLAYWRIGHT_CHROMIUM_EXECUTABLE="$(command -v chromium-browser)"
+export PLAYWRIGHT_BROWSERS_PATH="$HOME/.cache/ms-playwright"
+mkdir -p "$PLAYWRIGHT_BROWSERS_PATH"
+exec "$HOME/.hermes/cache/scratch/bugtraceai/venv/bin/python" -m bugtrace "$@"

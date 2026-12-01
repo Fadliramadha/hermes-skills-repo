@@ -1,11 +1,16 @@
-# Hermes Skills Index & Combined Bundle
+# Hermes Skills Repo
 
-This archive contains:
+Satu repo berisi semua skill Hermes yang aktif, plus file gabungan dan index.
 
-- `combined-all-skills.md` — all active skills concatenated as one file
-- `skills-index.md` — index/README with skill, original path, category, tags, description, version
+## Struktur
 
-## Included skills (17)
+- `skills/` — 17 folder skill asli, masing-masing punya `SKILL.md`, `references/`, `scripts/`, `templates/`, dll.
+- `combined-all-skills.md` — semua `SKILL.md` digabung jadi satu file.
+- `skills-index.md` — index: skill, path asli, kategori, tag, deskripsi, versi.
+- `skills-bundle.zip` — versi zip dari combined + index + README.
+
+## Daftar skill
+
 1. ai-video-ad-contests
 2. bounty-readonly-evidence
 3. bounty-scope-research
@@ -24,17 +29,12 @@ This archive contains:
 16. rea-tool-design
 17. bounty-executive-protocol
 
-## What changed
-- Added `bounty-executive-protocol` as skill 17.
-- Combined all SKILL.md files into `combined-all-skills.md`.
-- Generated `skills-index.md`.
+## Path repo lokal
 
-## Where the source lives
-- Home: /data/data/com.termux/files/home/.hermes/skills
-- Combined: combined-all-skills.md
-- Index: skills-index.md
+`/data/data/com.termux/files/home/.hermes/cache/scratch/skills-repo`
 
-## How to use locally
-- Read the index first.
-- Use `combined-all-skills.md` as a single source file for checklists, replans, or delegation prompts.
-- Keep original `SKILL.md` files instead of editing this bundle.
+## Catatan
+
+- File asli di `~/.hermes/skills/` tidak diubah.
+- Folder `skills/` ini adalah salinan, bukan symlink.
+- Untuk push ke GitHub: tambahkan remote, lalu `git push -u origin main`.

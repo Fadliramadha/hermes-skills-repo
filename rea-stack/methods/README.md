@@ -8,6 +8,8 @@ Peta pemakaian tool dan skill. Bukan pengganti aturan platform bounty.
 |---|---|---|
 | Binary, firmware, Electron, JS bundle, managed app | REA | `reverse-engineer-anything`, `rea` CLI/MCP |
 | Web app dengan login/IDOR/business logic | BugTraceAI + REA | `bugtraceai-termux-setup`, `reverse-engineer-anything` |
+| Authenticated IDOR / authz / business logic | Account-scoped manual testing | `authenticated-idor-business-logic` |
+| Delphi/Gensyn evidence mining | Sourced facts, bukan scan | `bounty-scope-research` + `references/delphi-evidence-mining.md` |
 | Smart contract / authorization boundary | XE | `xe-agentic-three-layers` |
 | Cek eligibility, fee, KYC, residency | Scope research | `bounty-scope-research` |
 | Simpan bukti read-only | Evidence | `bounty-readonly-evidence` |
@@ -24,10 +26,12 @@ Peta pemakaian tool dan skill. Bukan pengganti aturan platform bounty.
 2. Jangan pakai identitas palsu; akun dan payout harus identitas nyata.
 3. Jangan bayar fee/KYC/gas tanpa izin eksplisit.
 4. Jangan submit temuan yang belum divalidasi.
-5. Jangan mencampur hasil agent/perangkat lain seolah-olah dari sesi ini.
-6. Untuk smart contract: XE dulu, bukan exploit mainnet buta.
-7. Untuk web: read-only evidence dulu; authenticated testing hanya jika akun dan scope sah.
-8. Semua status harus eksplisit: sukses, gagal, error, blocked, next action.
+5. Jangan submit evidence lemah, duplicate, consensus umum, atau hanya untuk mengisi kuota.
+6. Jangan mencampur hasil agent/perangkat lain seolah-olah dari sesi ini.
+7. Untuk smart contract: XE dulu, bukan exploit mainnet buta.
+8. Untuk web: read-only evidence dulu; authenticated testing hanya jika akun dan scope sah.
+9. Untuk Delphi evidence: hanya fakta bersumber yang belum priced; kalau tidak ada, cek resolution criteria dan berhenti.
+10. Semua status harus eksplisit: sukses, gagal, error, blocked, next action.
 
 ## Alur kerja minimum
 
